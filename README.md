@@ -1,195 +1,158 @@
-# naufal.dev — Personal Portfolio
+# Naufal Farras (Personal Website & Blog)
 
-A modern, dark-themed personal portfolio and blog built with Next.js, TypeScript, and Tailwind CSS. Designed for a Backend Engineer & Solution Architect aesthetic — enterprise-minimal with glassmorphism cards, gradient accents, and terminal-inspired details.
+Personal portfolio, career timeline, and technical blog of **Naufal Farras** (Backend and Identity Engineer in Jakarta, Indonesia). Built with Next.js 15, TypeScript, Tailwind CSS, Keystatic MDX, and Giscus.
 
 ![Next.js](https://img.shields.io/badge/Next.js-15-black?logo=next.js)
+![React](https://img.shields.io/badge/React-19-149eca?logo=react)
 ![TypeScript](https://img.shields.io/badge/TypeScript-5-blue?logo=typescript)
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-3-38bdf8?logo=tailwindcss)
-![Wisp CMS](https://img.shields.io/badge/Blog-Wisp_CMS-purple)
+![Keystatic](https://img.shields.io/badge/CMS-Keystatic_MDX-10b981)
 
 ## Features
 
-- **Portfolio Home** — Hero section with animated dot-grid background, expertise cards, and CTAs
-- **About Page** — Career timeline, education, and skill badges organized by category
-- **Blog** — Powered by [Wisp CMS](https://wisp.blog) with tag filters, reading time, date, and view counter
-- **Dark-first design** — Deep navy palette with cyan/teal accents and glassmorphism
-- **Separated data layer** — All personal content lives in `src/data/` files for easy updates
-- **Responsive** — Mobile hamburger menu, adaptive layouts across all breakpoints
-- **SEO-ready** — Proper meta tags, Open Graph, JSON-LD structured data, sitemap, RSS feed
+- **Home (`/`)**: Personal introduction, featured article, and latest published posts
+- **About (`/about`)**: Background, career & education timeline, skills, and contact links driven by `src/data/`
+- **MDX Blog (`/blog`, `/tag`)**: File-based MDX articles in `src/content/posts/` with tag filtering, pagination, reading-time estimation, syntax highlighting (`shiki` + `rehype-pretty-code`), and custom `Callout` / `YouTube` embeds
+- **Keystatic Studio (`/keystatic`)**: Built-in CMS UI using local disk storage in development and GitHub mode in production
+- **Comments**: GitHub Discussions powered by [Giscus](https://giscus.app/) with automatic light/dark theme sync
+- **Editorial Design System**: Light-first warm ivory & botanical pine palette with espresso-dark parity (`OKLCH` tokens in `src/app/tokens.css`), paired with `Source Serif 4`, `Plus Jakarta Sans`, and `IBM Plex Mono`
+- **SEO & Syndication**: Dynamic Open Graph image generation (`/api/og-image`), JSON-LD metadata, XML sitemaps, and an RSS feed (`/rss`)
 
 ## Tech Stack
 
 | Layer | Technology |
-|-------|-----------|
-| Framework | Next.js 15 (App Router, Turbopack) |
-| Language | TypeScript |
-| Styling | Tailwind CSS 3 + shadcn/ui components |
-| Blog CMS | Wisp CMS (`@wisp-cms/client`) |
-| Fonts | Inter (sans) + JetBrains Mono (mono) |
-| Icons | Lucide React |
-| Theme | next-themes (dark/light toggle) |
+|-------|------------|
+| Framework | Next.js 15 (App Router, Turbopack in dev) |
+| UI Library | React 19, TypeScript 5 |
+| Styling | Tailwind CSS 3, OKLCH design tokens, shadcn/ui + Radix primitives |
+| Typography | `Source Serif 4` (display & prose), `Plus Jakarta Sans` (UI), `IBM Plex Mono` (code) |
+| CMS & Content | Keystatic (`@keystatic/core`, `@keystatic/next`), `next-mdx-remote-client`, `shiki` |
+| Comments | Giscus (`@giscus/react`) |
+| Theme & Icons | `next-themes`, `lucide-react` |
 
 ## Project Structure
 
-```
-src/
-├── app/
-│   ├── page.tsx              # Home — Hero + Expertise
-│   ├── about/page.tsx        # About — Timeline + Skills
-│   ├── blog/
-│   │   ├── page.tsx          # Blog listing with tag filters
-│   │   └── [slug]/page.tsx   # Individual blog post
-│   ├── tag/                  # Tag filtering pages
-│   ├── layout.tsx            # Root layout (Navbar + Footer)
-│   ├── globals.css           # Design system (variables, utilities, animations)
-│   └── providers.tsx         # Theme + React Query providers
-├── components/
-│   ├── Hero.tsx              # Landing hero section
-│   ├── ExpertiseSection.tsx   # Expertise cards grid
-│   ├── Timeline.tsx          # Vertical career timeline
-│   ├── SkillCard.tsx         # Skill category badges
-│   ├── Header.tsx            # Sticky glassmorphism navbar
-│   ├── Footer.tsx            # Footer with socials + theme toggle
-│   ├── BlogPostPreview.tsx   # Blog card with date/time/views
-│   ├── BlogPostContent.tsx   # Blog post renderer
-│   └── ui/                   # shadcn/ui primitives
-├── data/
-│   ├── types.ts              # Shared TypeScript interfaces
-│   ├── profile.ts            # Name, title, expertise, CTAs, socials
-│   ├── experience.ts         # Career timeline + education
-│   ├── skills.ts             # Skills by category
-│   └── navigation.ts         # Nav menu items
-└── lib/
-    ├── utils.ts              # Tailwind merge utility
-    ├── wisp.ts               # Wisp CMS client
-    └── og-image.ts           # OG image signing
+```text
+├── keystatic.config.ts              # Keystatic schema (Posts collection, MDX components, GitHub/local storage)
+├── vercel.json                      # Vercel install command (pnpm --frozen-lockfile)
+├── public/images/                   # Profile photo and post cover/inline images
+└── src/
+    ├── config.ts                    # Site metadata, base URL, and OG signing config
+    ├── content/posts/               # MDX blog posts managed by Keystatic
+    ├── data/
+    │   ├── profile.ts               # Name, role, bio, expertise, CTAs, social links
+    │   ├── experience.ts            # Work experience and education entries
+    │   ├── skills.ts                # Categorized skills
+    │   ├── navigation.ts            # Top navigation links
+    │   └── types.ts                 # Shared TypeScript interfaces
+    ├── lib/
+    │   ├── posts.ts                 # Keystatic reader, filtering, pagination, reading time
+    │   ├── og-image.ts              # Signed OG image URL helper
+    │   └── utils.ts                 # Class name helper
+    ├── components/                  # Page sections, MDX components, Giscus, Header, Footer, UI primitives
+    └── app/
+        ├── tokens.css               # Light & dark OKLCH palette, spacing, and typography tokens
+        ├── base.css                 # Base element & focus styles
+        ├── globals.css              # Editorial prose and layout styles
+        ├── rss/route.ts             # RSS 2.0 feed (/rss)
+        ├── sitemap.xml              # Root sitemap index
+        ├── api/
+        │   ├── keystatic/[...params]/route.ts
+        │   └── og-image/            # Dynamic Open Graph image generator
+        ├── (cms)/keystatic/         # Keystatic Studio UI (/keystatic)
+        └── (site)/                  # Public site pages (/, /about, /blog, /tag)
 ```
 
 ## Getting Started
 
 ### Prerequisites
 
-- [Node.js](https://nodejs.org/) 18+ installed
-- npm (comes with Node.js)
-- A [Wisp CMS](https://wisp.blog) account and blog ID (for the blog feature)
+- [Node.js](https://nodejs.org/) 18+ and [pnpm](https://pnpm.io/)
+- *(Optional, for production CMS & comments)* A GitHub OAuth/App setup for Keystatic and a public GitHub repository with Discussions enabled for Giscus
 
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/naufalfarr/nextjs-blog-cms-wisp.git
-cd nextjs-blog-cms-wisp
+git clone https://github.com/naufalfarr/farras-profile.git
+cd farras-profile
 ```
 
 ### 2. Install dependencies
 
 ```bash
-npm install
+pnpm install
 ```
 
-### 3. Set up environment variables
+### 3. Configure environment variables
 
-Create a `.env` file in the root directory (or copy from `.env.example`):
+Copy `.env.example` to `.env.local` (or `.env`) and fill in your values:
 
 ```env
-# Required — get this from https://wisp.blog after creating a blog
-NEXT_PUBLIC_BLOG_ID=your-blog-id-here
+# Site metadata
+NEXT_PUBLIC_BASE_URL=http://localhost:8080
+NEXT_PUBLIC_BLOG_DISPLAY_NAME="Naufal Farras"
+NEXT_PUBLIC_BLOG_COPYRIGHT="Naufal Farras Trikusuma"
+NEXT_DEFAULT_METADATA_DEFAULT_TITLE="Naufal Farras"
+NEXT_PUBLIC_BLOG_DESCRIPTION="Backend engineering, digital identity systems, cloud infrastructure, and technical writing by Naufal Farras."
+OG_IMAGE_SECRET=replace_with_random_secret
 
-# Display settings
-NEXT_PUBLIC_BLOG_DISPLAY_NAME=Naufal Farras
-NEXT_PUBLIC_BLOG_COPYRIGHT=Naufal Farras Trikusuma
-NEXT_DEFAULT_METADATA_DEFAULT_TITLE="Naufal Farras — Backend Engineer & Solution Architect"
-NEXT_PUBLIC_BLOG_DESCRIPTION="Building secure, scalable, and reliable systems through backend engineering, cloud infrastructure, and identity solutions."
-NEXT_PUBLIC_BASE_URL="https://your-domain.com"
+# Keystatic CMS (uses local disk in dev unless NEXT_PUBLIC_KEYSTATIC_STORAGE_MODE=github)
+NEXT_PUBLIC_KEYSTATIC_GITHUB_REPO=naufalfarr/farras-profile
+NEXT_PUBLIC_KEYSTATIC_STORAGE_MODE=local
+KEYSTATIC_GITHUB_CLIENT_ID=
+KEYSTATIC_GITHUB_CLIENT_SECRET=
+KEYSTATIC_SECRET=
+
+# Giscus comments (optional; comments section is hidden if omitted)
+NEXT_PUBLIC_GISCUS_REPO=naufalfarr/blog-comments
+NEXT_PUBLIC_GISCUS_REPO_ID=
+NEXT_PUBLIC_GISCUS_CATEGORY=Announcements
+NEXT_PUBLIC_GISCUS_CATEGORY_ID=
 ```
 
-### 4. Run the development server
+### 4. Run locally
 
 ```bash
-npm run dev
+pnpm dev
 ```
 
-Open [http://localhost:8080](http://localhost:8080) in your browser.
+Open [http://localhost:8080](http://localhost:8080) for the site, or [http://localhost:8080/keystatic](http://localhost:8080/keystatic) to write and edit posts locally.
 
 ### 5. Build for production
 
 ```bash
-npm run build
-npm run start
+pnpm build
+pnpm start
 ```
 
 ## Routes
 
-| Route | Page |
-|-------|------|
-| `/` | Home — Hero + Expertise |
-| `/about` | About — Timeline + Education + Skills |
-| `/blog` | Blog listing with tag filters |
-| `/blog/[slug]` | Individual blog post |
-| `/tag` | All tags |
+| Route | Purpose |
+|-------|---------|
+| `/` | Home page with intro and latest posts |
+| `/about` | Bio, career timeline, education, and contact links |
+| `/blog` | Paginated blog index |
+| `/blog/[slug]` | Article page with syntax-highlighted MDX and Giscus comments |
+| `/tag` | Tag index |
 | `/tag/[slug]` | Posts filtered by tag |
+| `/keystatic` | Keystatic CMS editor |
 | `/rss` | RSS feed |
+| `/api/og-image` | Signed dynamic Open Graph images |
 
-## Customizing Content
+## Updating Content
 
-All personal content is separated from components. To update the site, edit the files in `src/data/`:
-
-| File | What to edit |
-|------|-------------|
-| `data/profile.ts` | Name, title, introduction, expertise areas, CTA buttons, social links, email |
-| `data/experience.ts` | Career timeline entries, education |
-| `data/skills.ts` | Skill categories and items |
-| `data/navigation.ts` | Navigation menu items |
-
-No component changes are needed for content updates.
-
-### Adding a new experience entry
-
-```ts
-// src/data/experience.ts
-{
-  company: "Company Name",
-  role: "Your Role",
-  startDate: "Jan 2025",
-  endDate: "Present",
-  details: [
-    "What you did.",
-    "Another accomplishment.",
-  ],
-},
-```
-
-### Adding a new skill
-
-```ts
-// src/data/skills.ts
-{
-  category: "New Category",
-  items: ["Skill A", "Skill B", "Skill C"],
-},
-```
-
-### Managing blog posts
-
-Blog posts are managed through the [Wisp CMS dashboard](https://wisp.blog). Create, edit, and publish posts there — they will automatically appear on the `/blog` page.
-
-## Design System
-
-The site uses CSS custom properties defined in `src/app/globals.css`:
-
-- **Dark palette** — `--background: 224 71% 4%`, `--foreground: 213 31% 91%`
-- **Accent colors** — `--accent-cyan: 192 91% 56%`, `--accent-teal: 173 80% 40%`
-- **Utilities** — `.glass-card`, `.gradient-text`, `.gradient-border`, `.grid-bg`, `.accent-line`
-- **Animations** — `fade-in-up`, `fade-in`, `pulse-slow`, `cursor-blink`
+- **Profile, timeline, skills, and navigation**: Edit the typed files in `src/data/` (`profile.ts`, `experience.ts`, `skills.ts`, `navigation.ts`).
+- **Blog posts**: Create or edit articles via `/keystatic` or directly as `.mdx` files under `src/content/posts/`. Posts support `draft` and `published` statuses, cover images in `public/images/posts/`, tags, `Callout` blocks, and `YouTube` embeds.
 
 ## Scripts
 
 | Command | Description |
-|---------|------------|
-| `npm run dev` | Start dev server with Turbopack on port 8080 |
-| `npm run build` | Create optimized production build |
-| `npm run start` | Start production server |
-| `npm run lint` | Run ESLint |
+|---------|-------------|
+| `pnpm dev` | Start Next.js dev server with Turbopack on port `8080` |
+| `pnpm build` | Create production build |
+| `pnpm start` | Start production server |
+| `pnpm lint` | Run ESLint |
 
 ## License
 
-MIT
+MIT. See [LICENSE](./LICENSE).
