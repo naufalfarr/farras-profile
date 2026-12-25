@@ -6,6 +6,7 @@ import { profile } from "@/data/profile";
 import { AboutPhotoCard } from "@/components/AboutPhotoCard";
 import { AboutNowCard } from "@/components/AboutNowCard";
 import { ConnectCard } from "@/components/ConnectCard";
+import { ArchAnnotation } from "@/components/audit/ArchAnnotation";
 
 export async function generateMetadata() {
   return {
@@ -32,6 +33,11 @@ const Page = () => {
     <div className="max-w-5xl mx-auto px-6 sm:px-8 py-12 sm:py-16 space-y-20">
       <section className="grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-12 items-start pb-14 border-b border-rule">
         <div className="md:col-span-8 min-w-0">
+          <ArchAnnotation
+            label="src/app/(site)/about/page.tsx"
+            detail="Static RSC + HMAC-signed /api/og-image"
+            className="mb-4"
+          />
           <h1 className="font-display text-4xl sm:text-5xl leading-[1.08] text-ink mb-4">
             About Naufal Farras
           </h1>

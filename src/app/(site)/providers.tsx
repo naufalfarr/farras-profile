@@ -1,6 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
+import { AuditProvider } from "@/components/audit/AuditContext";
 
 const NextThemeProvider = dynamic(
   () => import("next-themes").then((mod) => mod.ThemeProvider),
@@ -17,7 +18,7 @@ export const Providers = ({ children }: { children: React.ReactNode }) => {
       enableSystem
       disableTransitionOnChange
     >
-      {children}
+      <AuditProvider>{children}</AuditProvider>
     </NextThemeProvider>
   );
 };

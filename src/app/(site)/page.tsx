@@ -1,4 +1,6 @@
 import { Hero } from "@/components/Hero";
+import { HomeAuditCallout } from "@/components/audit/HomeAuditCallout";
+import { ArchAnnotation } from "@/components/audit/ArchAnnotation";
 import { FeaturedPostCard } from "@/components/FeaturedPostCard";
 import { BlogPostsPreview } from "@/components/BlogPostPreview";
 import { getPublishedPosts } from "@/lib/posts";
@@ -11,8 +13,15 @@ const Page = async () => {
     <>
       <Hero />
 
+      <HomeAuditCallout />
+
       <section id="writing" className="py-14 sm:py-20">
         <div className="max-w-5xl mx-auto px-6 sm:px-8">
+          <ArchAnnotation
+            label="src/lib/posts.ts"
+            detail="Keystatic MDX index rendered at build/request time"
+            className="mb-4"
+          />
           <div className="flex items-baseline justify-between gap-4 pb-6 mb-10 border-b border-rule">
             <h2 className="font-display text-3xl sm:text-4xl text-ink">
               Latest writing

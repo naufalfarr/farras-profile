@@ -62,6 +62,7 @@
   --color-focus: oklch(46% 0.125 162);
   --color-guide: oklch(42% 0.115 162 / 0.45);
   --color-error: oklch(47% 0.185 25);
+  --color-warn: oklch(46% 0.125 68);
   --color-success: oklch(42% 0.115 162);
 
   /* Medium-Inspired Typography Pairing */
@@ -117,5 +118,93 @@
   --color-focus: oklch(75% 0.12 162);
   --color-guide: oklch(73% 0.115 162 / 0.45);
   --color-error: oklch(70% 0.165 25);
+  --color-warn: oklch(78% 0.135 80);
   --color-success: oklch(73% 0.115 162);
+}
+
+/* Interactive security & telemetry lab console surface */
+.lab {
+  --lab-bg: oklch(19% 0.014 65);
+  --lab-surface: oklch(23.5% 0.014 65);
+  --lab-surface-2: oklch(28% 0.014 65);
+  --lab-fg: oklch(94% 0.009 85);
+  --lab-fg-2: oklch(83% 0.011 82);
+  --lab-muted: oklch(72% 0.013 78);
+  --lab-breach: oklch(72% 0.17 28);
+  --lab-safe: oklch(78% 0.13 162);
+  --lab-safe-2: oklch(83% 0.12 162);
+  --lab-warn: oklch(80% 0.135 80);
+  --lab-ink-on: oklch(14% 0.014 65);
+  --lab-line: oklch(34% 0.014 65);
+  --lab-line-2: oklch(48% 0.014 65);
+
+  --color-paper: var(--lab-surface);
+  --color-paper-2: var(--lab-surface-2);
+  --color-paper-3: oklch(32% 0.014 65);
+  --color-ink: var(--lab-fg);
+  --color-ink-2: var(--lab-fg-2);
+  --color-muted: var(--lab-muted);
+  --muted-foreground: var(--lab-muted);
+  --color-rule: var(--lab-line);
+  --color-rule-2: var(--lab-line-2);
+  --color-accent: var(--lab-safe);
+  --color-accent-2: var(--lab-safe-2);
+  --color-accent-ink: var(--lab-ink-on);
+  --color-focus: var(--lab-safe);
+  --color-error: var(--lab-breach);
+  --color-warn: var(--lab-warn);
+  --color-success: var(--lab-safe);
+
+  background: var(--lab-bg);
+  color: var(--lab-fg);
+  font-variant-numeric: tabular-nums;
+}
+
+.dark .lab {
+  --lab-bg: oklch(11% 0.01 75);
+  --lab-surface: oklch(15.5% 0.011 75);
+  --lab-surface-2: oklch(19.5% 0.012 75);
+  --color-paper-3: oklch(23.5% 0.013 75);
+  --lab-line: oklch(28% 0.012 75);
+  --lab-line-2: oklch(44% 0.013 75);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .lab-breach-flash {
+    animation: lab-breach 320ms steps(4) 1;
+  }
+
+  .lab-stamp {
+    animation: lab-stamp 260ms cubic-bezier(0.2, 1.4, 0.4, 1) 1;
+  }
+}
+
+@keyframes lab-breach {
+  0% {
+    transform: translateX(0);
+    clip-path: inset(0);
+  }
+  25% {
+    transform: translateX(-3px);
+    clip-path: inset(12% 0 40% 0);
+  }
+  50% {
+    transform: translateX(3px);
+    clip-path: inset(55% 0 8% 0);
+  }
+  100% {
+    transform: none;
+    clip-path: inset(0);
+  }
+}
+
+@keyframes lab-stamp {
+  from {
+    transform: scale(1.25) rotate(-6deg);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1) rotate(-4deg);
+    opacity: 1;
+  }
 }

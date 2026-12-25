@@ -27,7 +27,15 @@ export function AboutNowCard() {
       text: (
         <>
           Distributed systems reliability, high-concurrency event pipelines, and
-          authentication architecture.
+          authentication architecture. You can try a 60-second interactive audit
+          of these patterns in the{" "}
+          <Link
+            href="/playground"
+            className="font-medium text-ink underline decoration-signal underline-offset-[0.2em] hover:decoration-2"
+          >
+            playground
+          </Link>
+          .
         </>
       ),
     },

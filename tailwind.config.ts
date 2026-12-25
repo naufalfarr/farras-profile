@@ -63,6 +63,8 @@ const config = {
         signal: "var(--color-accent)",
         "signal-2": "var(--color-accent-2)",
         "signal-ink": "var(--color-accent-ink)",
+        danger: "var(--color-error)",
+        warn: "var(--color-warn)",
         focus: "var(--color-focus)",
       },
       borderRadius: {

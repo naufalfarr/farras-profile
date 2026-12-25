@@ -1,6 +1,7 @@
 import { profile } from "@/data/profile";
 import { Github, Linkedin, Mail } from "lucide-react";
 import Link from "next/link";
+import { ArchAnnotation } from "@/components/audit/ArchAnnotation";
 
 const socialIconMap: Record<string, React.ReactNode> = {
   Github: <Github className="w-4 h-4" aria-hidden="true" />,
@@ -13,6 +14,11 @@ export function Hero() {
     <section className="bg-paper border-b border-rule">
       <div className="max-w-5xl mx-auto px-6 sm:px-8 pt-14 pb-12 sm:pt-20 sm:pb-16">
         <div className="max-w-3xl">
+          <ArchAnnotation
+            label="src/components/Hero.tsx"
+            detail="Server Component · Warm Alabaster + Pine OKLCH tokens"
+            className="mb-4"
+          />
           <h1 className="font-display text-5xl sm:text-6xl md:text-[4.25rem] leading-[1.06] tracking-[-0.02em] text-ink mb-4">
             {profile.name}
           </h1>

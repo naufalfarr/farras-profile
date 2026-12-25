@@ -3,11 +3,12 @@
 import { config } from "@/config";
 import { navigationItems } from "@/data/navigation";
 import { profile } from "@/data/profile";
-import { Github, Linkedin, Mail, Rss } from "lucide-react";
+import { Github, Layers, Linkedin, Mail, Rss } from "lucide-react";
 import Link from "next/link";
 import { FunctionComponent } from "react";
 import { BrandMark } from "./BrandMark";
 import { DarkModeToggle } from "./DarkModeToggle";
+import { useAudit } from "./audit/AuditContext";
 
 const iconMap: Record<string, React.ReactNode> = {
   Github: <Github className="w-4 h-4" aria-hidden="true" />,
@@ -16,6 +17,8 @@ const iconMap: Record<string, React.ReactNode> = {
 };
 
 export const Footer: FunctionComponent = () => {
+  const { hydrated, isAllResolved, state, toggleArchMode } = useAudit();
+
   return (
     <footer className="border-t border-rule mt-24 bg-paper">
       <div className="max-w-5xl mx-auto px-6 sm:px-8 py-12">
@@ -74,6 +77,22 @@ export const Footer: FunctionComponent = () => {
             >
               <Rss className="w-4 h-4" aria-hidden="true" />
             </Link>
+            {hydrated && isAllResolved && (
+              <button
+                type="button"
+                role="switch"
+                aria-checked={state.archModeEnabled}
+                onClick={toggleArchMode}
+                className={`inline-flex min-h-[44px] items-center gap-1.5 rounded-md border px-3 font-mono text-xs transition-colors ${
+                  state.archModeEnabled
+                    ? "border-signal bg-paper-2 text-signal"
+                    : "border-rule text-muted-foreground hover:text-ink hover:border-rule-2 hover:bg-paper-2"
+                }`}
+              >
+                <Layers className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>Arch mode: {state.archModeEnabled ? "ON" : "OFF"}</span>
+              </button>
+            )}
             <DarkModeToggle />
           </div>
         </div>

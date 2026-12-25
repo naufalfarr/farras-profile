@@ -12,6 +12,7 @@ import { Providers } from "./providers";
 import { Navbar } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { Toaster } from "@/components/ui/toaster";
+import { ArchitectureModeBar } from "@/components/audit/ArchitectureModeBar";
 
 const fontSans = Plus_Jakarta_Sans({
   subsets: ["latin"],
@@ -83,6 +84,7 @@ export default function RootLayout({
             {children}
           </main>
           <Footer />
+          <ArchitectureModeBar />
           <Toaster />
         </Providers>
       </body>
