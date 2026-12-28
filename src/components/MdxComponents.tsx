@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { ComponentPropsWithoutRef, ReactNode } from "react";
 import { cn } from "@/lib/utils";
+import { ZoomableImage } from "@/components/ZoomableImage";
 
 interface CalloutProps {
   type?: "note" | "tip" | "warning";
@@ -74,14 +75,5 @@ export const mdxComponents = {
       </a>
     );
   },
-  img: ({ src, alt = "", ...rest }: ComponentPropsWithoutRef<"img">) => (
-    // eslint-disable-next-line @next/next/no-img-element
-    <img
-      src={src}
-      alt={alt}
-      loading="lazy"
-      className="my-8 w-full h-auto rounded-md border border-rule"
-      {...rest}
-    />
-  ),
+  img: (props: ComponentPropsWithoutRef<"img">) => <ZoomableImage {...props} />,
 };
