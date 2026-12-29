@@ -1,5 +1,7 @@
 import { config } from "@/config";
+import { renderCaption } from "@/lib/caption";
 import type { PostDetail } from "@/lib/posts";
+import { ArticleShareMenu } from "@/components/ArticleShareMenu";
 import { mdxComponents } from "@/components/MdxComponents";
 import { MDXRemote } from "next-mdx-remote-client/rsc";
 import Image from "next/image";
@@ -24,9 +26,20 @@ const prettyCodeOptions: PrettyCodeOptions = {
 };
 
 export const BlogPostContent = ({ post }: { post: PostDetail }) => {
-  const { title, publishedAt, createdAt, content, tags, author, image, readingTime } =
-    post;
+  const {
+    slug,
+    title,
+    publishedAt,
+    createdAt,
+    content,
+    tags,
+    author,
+    image,
+    imageCaption,
+    readingTime,
+  } = post;
   const publishDate = new Date(publishedAt || createdAt);
+  const shareUrl = new URL(`/blog/${slug}`, config.baseUrl).toString();
 
   return (
     <article>
@@ -44,18 +57,22 @@ export const BlogPostContent = ({ post }: { post: PostDetail }) => {
           {title}
         </h1>
 
-        <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-muted-foreground num">
-          <span className="font-medium text-ink">
-            {author?.name || config.blog.name}
-          </span>
-          <time dateTime={publishDate.toISOString()}>
-            {Intl.DateTimeFormat("en-US", {
-              year: "numeric",
-              month: "long",
-              day: "numeric",
-            }).format(publishDate)}
-          </time>
-          {readingTime && <span>{readingTime}</span>}
+        <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-3">
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-1.5 text-sm text-muted-foreground num">
+            <span className="font-medium text-ink">
+              {author?.name || config.blog.name}
+            </span>
+            <time dateTime={publishDate.toISOString()}>
+              {Intl.DateTimeFormat("en-US", {
+                year: "numeric",
+                month: "long",
+                day: "numeric",
+              }).format(publishDate)}
+            </time>
+            {readingTime && <span>{readingTime}</span>}
+          </div>
+
+          <ArticleShareMenu title={title} url={shareUrl} />
         </div>
       </header>
 
@@ -71,6 +88,11 @@ export const BlogPostContent = ({ post }: { post: PostDetail }) => {
               className="object-cover"
             />
           </div>
+          {imageCaption && (
+            <figcaption className="media-caption">
+              {renderCaption(imageCaption)}
+            </figcaption>
+          )}
         </figure>
       )}
 

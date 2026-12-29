@@ -27,16 +27,31 @@ export async function generateMetadata(props: { params: Promise<Params> }) {
     };
   }
 
-  const { title, description, image } = post;
+  const { title, description, image, publishedAt, updatedAt } = post;
   const generatedOgImage = signOgImageUrl({ title, brand: config.blog.name });
+  const ogImages = image ? [generatedOgImage, image] : [generatedOgImage];
+  const canonicalPath = `/blog/${slug}`;
 
   return {
     title,
     description: description ?? undefined,
+    alternates: {
+      canonical: canonicalPath,
+    },
     openGraph: {
+      type: "article",
+      url: canonicalPath,
       title,
       description: description ?? undefined,
-      images: image ? [generatedOgImage, image] : [generatedOgImage],
+      publishedTime: publishedAt,
+      modifiedTime: updatedAt,
+      images: ogImages,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description: description ?? undefined,
+      images: ogImages,
     },
   };
 }

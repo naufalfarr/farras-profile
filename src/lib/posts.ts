@@ -13,6 +13,7 @@ export interface PostSummary {
   title: string;
   description: string | null;
   image: string | null;
+  imageCaption: string | null;
   status: "draft" | "published";
   publishedAt: string;
   updatedAt: string;
@@ -90,6 +91,7 @@ async function loadAllPublishedPosts(): Promise<PostDetail[]> {
           title: entry.title,
           description: entry.description?.trim() || null,
           image: entry.coverImage || null,
+          imageCaption: entry.coverImageCaption?.trim() || null,
           status: entry.status,
           publishedAt,
           updatedAt,
@@ -182,6 +184,7 @@ export async function getPostBySlug(slug: string): Promise<PostDetail | null> {
     title: entry.title,
     description: entry.description?.trim() || null,
     image: entry.coverImage || null,
+    imageCaption: entry.coverImageCaption?.trim() || null,
     status: entry.status,
     publishedAt,
     updatedAt,

@@ -1,10 +1,11 @@
 ---
-title: Is the SDLC still relevant with agentic AI?
+title: Is the SDLC still relevant when AI writes the code?
 description: Coding agents can now build software faster than teams can plan it. Drawing on Boris Cherny, Anthropic's AI-Native SDLC Playbook, DORA 2025, and classic software engineering writing, this post looks at why the SDLC still matters and how to reshape it.
 status: published
 publishedAt: 2026-12-26
 updatedAt: 2026-12-26
 coverImage: /images/posts/is-the-sdlc-still-relevant-with-agentic-ai/front-page.jpg
+coverImageCaption: "Photo by [Pietro De Grandi](https://unsplash.com/@peter_mc_greats?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText) on [Unsplash](https://unsplash.com/photos/a-red-double-decker-bus-driving-over-a-bridge-Rz-d5XxRsgI?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText)"
 tags:
   - software-engineering
   - sdlc
@@ -19,117 +20,130 @@ That tradeoff finally made sense to me after reading Boris Cherny's December 202
 
 > "The point at which software becomes faster to build than to plan."
 
-At Anthropic, he writes, Claude Code now produces almost all of the merged code, compared to just a small percentage before. Because coding is no longer what slows teams down, four-to-six-month roadmaps now take about a month, or aren't even needed. Reading that left me with a simple question: if building is now faster than planning, do we still need the SDLC, or should we replace it with something else?
+At Anthropic, he writes, Claude Code now produces almost all of the merged code. His team's six-month roadmaps took four to six months to finish at first, then kept shrinking until they dropped long-term roadmaps altogether. Even more telling, Cherny notes that the main human work is now articulating what to build, which is what the early stages of the SDLC are for.
 
-After reading through some articles and research, my answer is **yes, the SDLC is still relevant.** We still need the process, just adjusted to fit where the real bottleneck is now. Here is what I found and why it still matters.
+Reading that left me with a simple question: if building is now faster than planning, do we still need the SDLC, or should we replace it with something else?
+
+After reading through recent articles and research, and comparing them against my own day-to-day work, my answer is **yes, the SDLC is still relevant.** We still need the process, just reshaped around where the bottleneck actually sits now.
 
 ## Fast code still has to survive the business
 
-Spend five minutes scrolling through tech social media, and it is obvious how eager everyone is to build right now. Give an engineer a new model, a fresh framework, and a free afternoon, and their first instinct is to jump straight into prompting. When you can get working code in minutes, pausing to plan things out just feels like a waste of time.
+Spend a few minutes scrolling through social media and you can feel how eager everyone is to jump straight into building. I still catch myself doing it too. On side projects or even a real work, including parts of this personal site, or when spinning up a quick API, it's tempting to skip the ERD, skip the spec, and start prompting right away. When working code shows up in minutes, pausing to plan things out just feels like a very boring and wasteful thing to do.
 
-The trouble starts after the app compiles. Software exists to help people get something done: buy a product, deliver a service, process a claim, sign in safely, or keep an operation running. Sooner or later, almost every system connects to a business process and a real user.
+The trouble shows up quickly once you look past the first working demo. Without clear scope and context, an agent starts guessing, adding features I never asked for or pulling the design off track. In real software, especially when you build for clients or users inside an organization, code isn't written just to exist. It exists to handle a payment, verify a login, move data between services, or keep an operation running. Sooner or later, every system has to fit a business process and a real user.
 
 In most companies, IT plays one of two roles: **a business enabler** or **a commodity**. Nicholas Carr laid this out in his May 2003 *Harvard Business Review* essay, [IT Doesn't Matter](https://hbr.org/2003/05/it-doesnt-matter). Once a technology becomes cheap, standardized, and easy for everyone to adopt, owning it stops giving you an advantage and turns into utility infrastructure, like electricity or railroads.
 
-Agentic AI pushes raw code generation deeper into commodity territory. If any competitor can build a working app over a weekend, speed alone won't carry the business. Software acts as an enabler only when it fits real workflows and user habits, so people actually use it instead of ignoring a neat tool nobody asked for.
+Agentic AI pushes raw code generation deeper into commodity area. If any competitor can build a working app over a weekend, speed alone won't carry the business. Software acts as an enabler only when it fits real workflows and user habits, so people actually use it instead of ignoring a neat tool nobody asked for.
 
-Fred Brooks pointed out the engineering side of this same idea nearly forty years ago in  [No Silver Bullet](https://ieeexplore.ieee.org/document/1663532) (1986/1987). He divided the hard parts of building software into two groups:
+Fred Brooks pointed out the engineering side of this nearly forty years ago in [No Silver Bullet](https://ieeexplore.ieee.org/document/1663532) (1986/1987). He divided the hard parts of building software into two groups:
 
 - **Accidental complexity**: the friction caused by syntax, compilers, boilerplate, libraries, and tooling.
-- **Essential complexity**: the hard conceptual work of figuring out what the software should actually do, reconciling messy business rules, handling edge cases, and aligning with human needs.
+- **Essential complexity**: the hard conceptual work of figuring out what the software should actually do, sorting out messy business rules, handling edge cases, and aligning with human needs.
 
-Coding agents are great at wiping out accidental complexity, the messy side of writing code. That is why Cherny's point makes so much sense right now. Still, they cannot make essential complexity disappear. If a team does not know what its users need, what constraints the business operates under, or how a change affects downstream processes, an agent will happily generate thousands of lines of clean code in the wrong direction.
+Coding agents are great at removing accidental complexity, which is why Cherny's observation makes sense. Essential complexity does not go away, though. Worse, when building gets this fast, it is easy for developers to get carried away and build more than what was actually asked for. In client work or consulting, extra features nobody requested are not a bonus. They just become extra code someone has to fix and maintain for years.
 
 ## What the traditional SDLC actually gives you
 
-In Systems Analysis and Design: An Object-Oriented Approach with UML (2015), Dennis et al. break the traditional SDLC down into four simple phases: Planning, Analysis, Design, and Implementation.
+In *Systems Analysis and Design: An Object-Oriented Approach with UML* (2015), Dennis et al. break the traditional SDLC down into four simple phases: Planning, Analysis, Design, and Implementation.
 
-![Four-phase circular SDLC diagram from Dennis, Wixom, and Tegarden showing Planning, Analysis, Design, and Implementation](/images/posts/is-the-sdlc-still-relevant-with-agentic-ai/sdlc-dennis-wixom-tegarden.png)
-
-*Adapted from Dennis, Wixom, & Tegarden, Systems Analysis and Design with UML, 5th Edition (2015).*
+<Figure
+  src="/images/posts/is-the-sdlc-still-relevant-with-agentic-ai/sdlc-dennis-wixom-tegarden.png"
+  alt="Four-phase circular SDLC diagram from Dennis, Wixom, and Tegarden showing Planning, Analysis, Design, and Implementation"
+  caption="Adapted from Dennis, Wixom, & Tegarden, *Systems Analysis and Design with UML*, 5th Edition (2015)."
+/>
 
 Other guides sometimes break Implementation into smaller steps like coding, testing, deployment, and maintenance, but the basic flow is always the same:
 
-1. **Planning.** Figure out what users and the business actually need, summarize those needs, and set clear boundaries so everyone knows what is included and what is not.
-2. **Analysis.** Check if the idea actually makes sense before spending serious time and money on it. That means asking three things: operational feasibility (will it fit how people actually work?), economic feasibility (can we afford to build and run it, and is it worth the cost?), and technical feasibility (can we actually build this with our current tech and limits?).
-3. **Design.** Turn those approved needs into something people can see and agree on before coding starts, like wireframes, mockups, BRDs, and diagrams (sequence, use case, and activity diagrams). A clear design gets the whole team on the same page before making changes becomes expensive.
+1. **Planning.** Decide why the system should be built, set clear scope, and check whether the idea makes sense before spending serious time and money. Dennis et al. break that feasibility check into three parts: technical feasibility (can we build it with our stack and limits?), economic feasibility (can we afford to build and run it, and is it worth the cost?), and organizational feasibility (does it align with business goals, and will users and stakeholders actually adopt it?).
+2. **Analysis.** Work through the details of who will use the system, what it needs to do, and where and when it will be used. You study current workflows, gather concrete requirements, and map out the problem before designing anything.
+3. **Design.** Turn those approved requirements into something people can see and agree on before coding starts, like wireframes, mockups, BRDs, and diagrams (sequence, use case, and activity diagrams). A clear design gets the whole team on the same page before making changes becomes expensive.
 4. **Implementation (including testing, deployment, and maintenance).** Build the software and test it at every level: unit tests for individual pieces of logic, System Integration Testing (SIT) to make sure connected services work together, and User Acceptance Testing (UAT) to check that it handles real business flows. After launch, operations and maintenance track metrics, errors, and incidents so the live system keeps meeting the goals you set in Planning.
 
 ## What recent literature says about AI across the lifecycle
 
 Recent studies show why skipping planning and review tends to create bigger problems later.
 
-In a 2026 ACM workshop paper from GREENS '26, [The Impacts of Artificial Intelligence throughout the Software Development Life-cycle on Sustainability: A Mixed-method Study](https://dl.acm.org/doi/full/10.1145/3786148.3788622), Iqbal et al. study AI across every SDLC stage rather than judging it on coding alone. Looking at technical, economic, environmental, and social sustainability together, their work warns that chasing raw coding speed without lifecycle checks invites hidden technical debt, thin test coverage, bloated code, and higher long-term operating costs.
+In a 2026 ACM workshop paper from GREENS '26, [The Impacts of Artificial Intelligence throughout the Software Development Life-cycle on Sustainability: A Mixed-method Study](https://dl.acm.org/doi/full/10.1145/3786148.3788622), Fathima Fazla Iqbal and her co-authors examine AI across every SDLC stage rather than judging it on coding alone. Looking at technical, economic, environmental, and social sustainability together, they warn that chasing raw coding speed without lifecycle checks invites hidden technical debt, thin test coverage, bloated code, and higher long-term operating costs.
 
-Industry field data echoes that warning. Google Cloud's [2025 DORA State of AI-assisted Software Development report](https://dora.dev/research/2025/dora-report/) describes AI as an **amplifier**, not a standalone fix. Teams with clear architecture, healthy platforms, and steady testing habits see real gains. Teams with messy codebases and weak processes get faster code output alongside higher instability and overworked reviewers trying to read giant diffs by hand.
+Google Cloud's [2025 DORA State of AI-assisted Software Development report](https://dora.dev/research/2025/dora-report/) points to a related pattern, calling AI an **amplifier** rather than a fix on its own. Teams with clear architecture, healthy platforms, and steady testing habits see real gains. Teams with messy codebases and weak processes risk shipping more instability along with more code.
 
-Louis Claxton makes the same observation in Anthropic's [The AI-Native SDLC Playbook](https://claude.com/resources/articles/the-ai-native-sdlc-playbook). Traditional SDLC controls assumed writing code was the slowest, most expensive step. Once coding agents cut the Build phase to hours, the bottleneck shifts left and right into planning, design, review, testing, and deployment, which still move at human speed. Manual line-by-line reviews can't keep up anymore, and slow weekly approval boards cancel out the speed AI agents give you.
+DORA found no clear link between AI and burnout, yet reviewing that volume of fast code is still the part I feel most. When an agent writes, fixes, or refactors code across a repository in minutes, you still have to understand what it actually produced so the implementation lands where you intended, neither over-engineered nor missing half the edge cases. Louis Claxton describes the same shift in Anthropic's [The AI-Native SDLC Playbook](https://claude.com/resources/articles/the-ai-native-sdlc-playbook): traditional SDLC controls assumed coding was the slowest step. Once agents shrink Build to hours, the bottleneck moves left and right into planning, design, review, testing, and deployment, where manual line-by-line review and weekly approval boards can't keep up.
 
 ## Reshaping the SDLC for agentic AI
 
-If the phases still matter, what changes day to day? Whether a team uses Claude Code, Codex, Cursor, or another agent, independent practice and field playbooks point to the same shift: the SDLC stops acting like a slow **line** between teams and becomes a tighter **loop** with humans steering from above.
+Whether a team uses Claude Code, Codex, Antigravity, or another agent, independent practice and field playbooks point to the same structural shift: the SDLC stops working like a slow **line** between departments and becomes a tighter **loop** with humans steering from above.
 
-Combining Birgitta Böckeler's [Harness engineering for coding agent users](https://martinfowler.com/articles/harness-engineering.html) (April 2026) with Anthropic's *The AI-Native SDLC Playbook* gives a simple model that works with any coding agent. Specs and plans live in Git next to the code, **guides** (like `AGENTS.md` and architecture notes) steer the agent before it edits, and automated **sensors** (builds, linters, unit tests, and SIT) check its work right after. Rules that cannot bend get deterministic guardrails behind them (hooks, sandboxes, and branch protection) so the agent cannot weaken tests or ship on its own: as Anthropic's playbook puts it, *"The agent may act up to the production gate, and cannot pass it."*
+Combining Birgitta Böckeler's [Harness engineering for coding agent users](https://martinfowler.com/articles/harness-engineering.html) (April 2026) with Anthropic's *The AI-Native SDLC Playbook* gives a practical model that works with any coding agent. Specs and plans live in Git next to the code, **guides** (like AGENTS.md and architecture notes) steer the agent before it edits, and automated **sensors** (builds, linters, unit tests, and SIT) check its work right after. Rules that cannot bend get deterministic guardrails behind them (hooks, sandboxes, and branch protection) so the agent cannot weaken tests or ship on its own: as Anthropic's playbook puts it, *"The agent may act up to the production gate, and cannot pass it."*
+
+Even with a solid PRD or design.md in the repo, coding agents still face practical limits like tight context windows and token budgets. In my own projects, I've seen parts of a requirement get skipped mid-implementation or slip through with subtle bugs simply because the session lost track of an earlier detail. Automated sensors catch a lot, yet real human-led UAT against the business requirements is still what catches whether the whole feature actually works properly.
 
 ### Before agentic AI vs. the agentic SDLC loop
 
 The phases stay the same. Building gets faster, while clear specs, tests, and human review guide the whole process.
 
-![Before agentic AI vs. the agentic SDLC loop: linear handoffs dominated by Build compared with a tight agentic loop wrapped in guides, guardrails, sensors, Git artifacts, and humans above the loop](/images/posts/is-the-sdlc-still-relevant-with-agentic-ai/line-vs-loop.webp)
+![Before agentic AI: linear SDLC stages from Planning to Maintain, with Build taking weeks to months](/images/posts/is-the-sdlc-still-relevant-with-agentic-ai/before-ai.webp)
+
+![With coding agents: the same SDLC phases as a tight loop with Guides, Coding agent, Sensors, human release gate, Production monitoring, and Git](/images/posts/is-the-sdlc-still-relevant-with-agentic-ai/after-ai.webp)
 
 *Synthesized from Birgitta Böckeler (martinfowler.com, 2026) and Anthropic's AI-Native SDLC Playbook.*
 
 | Stage | Before agentic AI | With coding agents | Who owns the call |
 | :--- | :--- | :--- | :--- |
-| Planning | Multi-month roadmaps, hand-written backlogs | Fast problem framing in a short, versioned spec | Human (product & engineering) |
-| Analysis & Design | Separate analyst and designer handoffs, static docs | Operational, economic, and technical feasibility checks (plus quick spikes) in specs and diagrams | Human judgment, agent drafts |
+| Planning | Multi-month roadmaps, formal feasibility sign-offs | Short, versioned spec with clear scope and quick technical, economic, and organizational feasibility checks | Human (product & engineering) |
+| Analysis & Design | Separate analyst and designer handoffs, static docs | User needs (who, what, where, when) and quick throwaway experiments turned into concise specs and diagrams | Human judgment, agent drafts |
 | Build | Manual coding, rules scattered in wikis | Plan approved first; agent guided by repo files (`AGENTS.md`) and hard guardrails | Agent execution, human oversight |
 | Test | Late QA gates after coding | Local self-checking sensors (unit, SIT, lint, build), CI evals, and human UAT | Automated sensors + human UAT |
 | Deploy | Line-by-line manual PR reading | Automated review against specs, enforced release gates, human production sign-off | Human release owner |
-| Maintain | Reactive alerts and forgotten post-mortems | Deterministic monitoring triggers triage, rehearsed rollbacks, and new specs | Human triage, agent first-response |
+| Maintain | Reactive alerts and forgotten incident reviews | Rule-based monitoring triggers triage, rehearsed rollbacks, and new specs | Human triage, agent first-response |
 
 <Callout type="warning" title="Keep prototypes out of production">
 
-Fast coding actually helps during Analysis. An agent can build a quick, throwaway prototype in an afternoon to test if an idea works in practice. Just remember to remove it afterward. Because prototypes look finished so fast, it is tempting to release one straight to real users, where real software still needs clear rules, a security check, and tests that the agent cannot skip or make easier.
+Fast coding actually helps during Planning and Analysis. An agent can build a quick, throwaway prototype in an afternoon to test if an idea works in practice. Just remember to remove it afterward. Because prototypes look finished so fast, it is tempting to release one straight to real users, where real software still needs clear rules, a security check, and tests that the agent cannot skip or make easier.
 
 </Callout>
 
 ### What a simple spec looks like in practice
 
-You don't need a massive BRD to steer a coding agent. A short Markdown file committed in your repo gives product owners, engineers, and any agent the same ground truth. Here is an illustrative example:
+You don't need a massive BRD to keep an agent on track. A short Markdown file committed in your repo gives product owners, engineers, and any coding agent the same reference point. 
+
+Here's the kind of simple spec I'd write before building a password reset session revocation flow:
 
 ```markdown
-# Feature spec: email fallback for login OTP
+# Feature spec: revoke active sessions on password reset
 
 ## Problem
-Users drop out of login when SMS OTP delivery times out during peak traffic.
+When a user resets a compromised password, existing refresh tokens on other devices stay valid until they expire on their own.
 
 ## Goal
-Offer an email verification link after repeated SMS delivery failures, and log delivery latency per attempt.
+Revoke all active sessions and refresh tokens for that account immediately after a password reset, and require a fresh login on every device, including the one used for the reset.
 
 ## Feasibility and boundaries
-- Economic: stay within our existing transactional email tier.
-- Technical: keep callback latency within the auth service budget; token verification must be idempotent.
-- Out of scope: no changes to admin MFA enrollment and no new SMS vendors.
+- Organizational: support teams can see the revocation timestamp in existing audit logs without learning a new tool.
+- Economic: use the existing session store without adding a new cache cluster.
+- Technical: revoke refresh tokens immediately in the session store and keep self-contained access tokens short-lived (15-minute expiry), avoiding extra database lookups on normal API requests.
+- Out of scope: no changes to social login providers and no per-device session management UI.
 
 ## Verification before release
-- Unit tests and SIT pass for retry and fallback states.
-- Staging UAT checked against a real email sink before production approval.
+- Unit tests and SIT verify refresh tokens fail right after reset across services, and old access tokens expire within the 15-minute window.
+- Staging UAT checked with two devices logged in before triggering a reset.
 ```
 
 ## A practical checklist before delegating to an agent
 
-In the agentic AI era, your value as an engineer comes from the judgment around the code, not how fast you type it. Before you hand a real feature to a coding agent, run through these five checks:
+Before handing a real feature to a coding agent, these are the five checks I try to hold myself to:
 
-- [ ] Write down who uses this feature and which business process it improves before starting an agent session.
-- [ ] Check operational fit, economic cost, and technical limits first, using a throwaway prototype only for real unknowns.
-- [ ] Save a short spec, plan, and any needed diagrams in the repo so the agent isn't guessing your architecture.
-- [ ] Set up automated sensors (build, lint, unit tests, SIT) and prevent the agent from weakening tests during a fix.
-- [ ] Keep human approval on pull requests and production releases, confirm UAT with real users, and feed live metrics into the next cycle.
+- [x] Write down who uses this feature and which business process it improves before starting an agent session.
+- [x] Check organizational fit, economic cost, and technical limits first, using a throwaway prototype only for real unknowns.
+- [x] Save a short spec, plan, and any needed diagrams in the repo so the agent isn't guessing your architecture.
+- [x] Set up automated sensors (build, lint, unit tests, SIT) and prevent the agent from weakening tests during a fix.
+- [x] Read the diff closely enough to be sure it is neither over-engineered nor incomplete, keep human sign-off on production releases, and verify UAT against real business flows.
 
-Looking back at those college lectures now, I realize I got the SDLC wrong back then. It felt like annoying paperwork because everything around coding moved so slowly. Today, when an AI agent can build a working feature before my coffee even gets cold, those steps feel much less like boring rules and much more like the steering wheel keeping us on track.
+Looking back at those college lectures now, I realize I misjudged the SDLC back then. It felt like slow paperwork because every step around coding took weeks. Now that an agent can draft a feature in minutes, those stages are what keep fast output tied to what users and the business actually need.
 
-Boris Cherny is right that strict six-month plans fall apart when code can be built in hours. Still, building software quickly does not help if it misses what users need, goes over budget, or breaks under real traffic. That just creates waste faster. So keep the SDLC, replace slow handoffs with clear specs, simple guides, and automated checks, and let AI agents handle the coding while humans focus on making the key decisions.
+Boris Cherny is right that strict six-month roadmaps break down when software gets built in hours. Still, shipping fast doesn't help much if the feature misses the agreed scope, goes over budget, or breaks under real traffic. Keeping the SDLC with shorter handoffs, clearer specs, and reliable checks lets agents handle the speed while we stay responsible for what actually ships.
+
+So that's the "why". Next up, I'll get my hands dirty with the "how": setting up AI harnesses so coding agents actually stay on track. Stay tuned!
 
 ---
 

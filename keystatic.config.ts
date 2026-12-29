@@ -70,6 +70,11 @@ export default config({
           directory: "public/images/posts",
           publicPath: "/images/posts/",
         }),
+        coverImageCaption: fields.text({
+          label: "Cover image caption / credit",
+          description:
+            "Optional caption or source below the cover photo. Supports Markdown links, e.g. Photo by [Name](https://...) on [Unsplash](https://unsplash.com).",
+        }),
         tags: fields.array(fields.text({ label: "Tag" }), {
           label: "Tags",
           itemLabel: (props) => props.value || "Tag",
@@ -109,6 +114,27 @@ export default config({
                 title: fields.text({
                   label: "Video Title",
                   defaultValue: "Embedded YouTube video",
+                }),
+              },
+            }),
+            Figure: block({
+              label: "Image with Caption",
+              schema: {
+                src: fields.image({
+                  label: "Image",
+                  directory: "public/images/posts",
+                  publicPath: "/images/posts/",
+                  validation: { isRequired: true },
+                }),
+                alt: fields.text({
+                  label: "Alt text",
+                  description:
+                    "Describes the image for screen readers and enlarged view.",
+                }),
+                caption: fields.text({
+                  label: "Caption / source",
+                  description:
+                    "Optional credit or caption below the image. Supports Markdown links like Photo by [Name](https://...) on [Unsplash](https://unsplash.com).",
                 }),
               },
             }),

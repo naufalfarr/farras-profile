@@ -7,6 +7,7 @@ const nextConfig = {
     "/rss": ["./src/content/posts/**/*"],
   },
   images: {
+    formats: ["image/avif", "image/webp"],
     remotePatterns: [],
   },
   redirects: async () => {

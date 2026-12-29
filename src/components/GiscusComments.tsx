@@ -26,27 +26,29 @@ export function GiscusComments() {
   return (
     <section
       aria-label="Comments"
-      className="mt-14 pt-10 border-t border-rule"
+      className="mt-14 pt-10 border-t border-rule w-full min-w-0"
     >
       <h2 className="font-display text-2xl sm:text-3xl text-ink mb-6">
         Discussion
       </h2>
       {mounted ? (
-        <Giscus
-          id="giscus-comments"
-          repo={REPO}
-          repoId={REPO_ID}
-          category={CATEGORY}
-          categoryId={CATEGORY_ID}
-          mapping="pathname"
-          strict="0"
-          reactionsEnabled="1"
-          emitMetadata="0"
-          inputPosition="bottom"
-          theme={resolvedTheme === "dark" ? "dark" : "light"}
-          lang="en"
-          loading="lazy"
-        />
+        <div className="w-full min-w-0">
+          <Giscus
+            id="giscus-comments"
+            repo={REPO}
+            repoId={REPO_ID}
+            category={CATEGORY}
+            categoryId={CATEGORY_ID}
+            mapping="pathname"
+            strict="0"
+            reactionsEnabled="1"
+            emitMetadata="0"
+            inputPosition="bottom"
+            theme={resolvedTheme === "dark" ? "dark" : "light"}
+            lang="en"
+            loading="eager"
+          />
+        </div>
       ) : (
         <p role="status" className="text-sm text-muted-foreground py-4">
           Loading discussion…

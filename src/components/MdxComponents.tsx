@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { ComponentPropsWithoutRef, ReactNode } from "react";
+import { renderCaption, stripCaptionMarkdown } from "@/lib/caption";
 import { cn } from "@/lib/utils";
 import { ZoomableImage } from "@/components/ZoomableImage";
 
@@ -56,8 +57,54 @@ export function YouTube({ id, title = "Embedded YouTube video" }: YouTubeProps) 
   );
 }
 
+interface FigureProps {
+  src: string;
+  alt?: string;
+  caption?: string;
+  zoomable?: boolean;
+  children?: ReactNode;
+}
+
+export function Figure({
+  src,
+  alt = "",
+  caption,
+  zoomable = true,
+  children,
+}: FigureProps) {
+  if (!src) return null;
+
+  const trimmedCaption = caption?.trim() || "";
+  const hasCaption = Boolean(trimmedCaption || children);
+  const plainCaption = trimmedCaption
+    ? stripCaptionMarkdown(trimmedCaption)
+    : alt;
+
+  return (
+    <figure className="mdx-figure">
+      {zoomable ? (
+        <ZoomableImage
+          src={src}
+          alt={alt}
+          captionText={plainCaption}
+          hideHint={hasCaption}
+        />
+      ) : (
+        /* eslint-disable-next-line @next/next/no-img-element */
+        <img src={src} alt={alt} loading="lazy" className="mdx-image-img" />
+      )}
+      {hasCaption && (
+        <figcaption className="media-caption">
+          {children ?? renderCaption(trimmedCaption)}
+        </figcaption>
+      )}
+    </figure>
+  );
+}
+
 export const mdxComponents = {
   Callout,
+  Figure,
   YouTube,
   h1: (props: ComponentPropsWithoutRef<"h2">) => <h2 {...props} />,
   a: ({ href = "", children, ...rest }: ComponentPropsWithoutRef<"a">) => {
