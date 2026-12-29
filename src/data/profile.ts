@@ -7,7 +7,7 @@ export const profile: Profile = {
     "Software engineer at Deloitte Consulting in Jakarta. I build backend services and digital identity systems for large consumer apps, and use this space to write about software engineering, system design, and the occasional non-tech topic.",
   email: "naufalfarr@gmail.com",
   location: "Jakarta, Indonesia",
-  avatar: "/images/profile.jpg",
+  avatar: "/images/profile2.jpg",
 
   expertise: [
     {
