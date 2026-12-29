@@ -44,7 +44,7 @@ export interface Experience {
   role: string;
   startDate: string;
   endDate: string;
-  details: string[];
+  summary: string;
 }
 
 export interface Education {

@@ -39,11 +39,11 @@ export function AboutPhotoCard({
         )}
       </div>
 
-      {location && (
+      {/* {location && (
         <figcaption className="mt-3 text-sm text-muted-foreground">
           {location}
         </figcaption>
-      )}
+      )} */}
     </figure>
   );
 }

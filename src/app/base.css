@@ -22,10 +22,6 @@ body {
   caret-color: var(--color-accent);
 }
 
-.dark body {
-  font-weight: 350;
-}
-
 ::selection {
   background: color-mix(in oklab, var(--color-accent) 22%, transparent);
   color: var(--color-ink);

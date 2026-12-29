@@ -2,19 +2,20 @@ import { BlogPostsPreview } from "@/components/BlogPostPreview";
 import { BlogPostsPagination } from "@/components/BlogPostsPagination";
 import { config } from "@/config";
 import { signOgImageUrl } from "@/lib/og-image";
-import { getAllTags, getPublishedPosts } from "@/lib/posts";
-import { cn } from "@/lib/utils";
+import { getPublishedPosts } from "@/lib/posts";
+// import { getAllTags } from "@/lib/posts";
+// import { cn } from "@/lib/utils";
 import Link from "next/link";
 
 export async function generateMetadata() {
   return {
     title: "Writing",
     description:
-      "Notes on distributed systems, identity architecture, backend craft, and occasional essays on politics.",
+        "Thoughts and notes on software engineering, cyber security, AI tools, and whatever else is on my mind.",
     openGraph: {
       title: "Writing | Naufal Farras Trikusuma",
       description:
-        "Notes on distributed systems, identity architecture, backend craft, and occasional essays on politics.",
+        "Thoughts and notes on software engineering, cyber security, AI tools, and whatever else is on my mind.",
       images: [
         signOgImageUrl({
           title: "Writing",
@@ -34,29 +35,27 @@ const Page = async (props: {
   const rawTag = searchParams.tag;
   const tag = typeof rawTag === "string" && rawTag.trim() ? rawTag.trim() : undefined;
 
-  const [result, tagsResult] = await Promise.all([
-    getPublishedPosts({
-      limit: 6,
-      page,
-      tag,
-    }),
-    getAllTags(),
-  ]);
+  const result = await getPublishedPosts({
+    limit: 6,
+    page,
+    tag,
+  });
+  // const tagsResult = await getAllTags();
 
   const posts = result.posts;
 
   return (
     <div className="max-w-5xl mx-auto px-6 sm:px-8 py-12 sm:py-16">
-      <header className="mb-8">
+      <header className="pb-8 mb-10 border-b border-rule">
         <h1 className="font-display text-4xl sm:text-5xl text-ink mb-3">
           Writing
         </h1>
         <p className="text-base sm:text-[17px] text-ink-2 max-w-[60ch]">
-          Notes on distributed systems, identity architecture, backend craft, and occasional essays on politics.
+            Thoughts and notes on software engineering, cyber security, AI tools, and whatever else is on my mind.
         </p>
       </header>
 
-      {tagsResult.tags.length > 0 && (
+      {/* {tagsResult.tags.length > 0 && (
         <nav
           aria-label="Filter articles by topic"
           className="flex flex-wrap items-center gap-2 py-5 border-y border-rule mb-10"
@@ -92,7 +91,7 @@ const Page = async (props: {
             );
           })}
         </nav>
-      )}
+      )} */}
 
       {posts.length > 0 ? (
         <>

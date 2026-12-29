@@ -2,9 +2,9 @@ import type { Profile } from "./types";
 
 export const profile: Profile = {
   name: "Naufal Farras",
-  title: "Backend and Identity Engineer",
+  title: "Backend & Identity Engineer",
   introduction:
-    "I build backend services and customer identity platforms at Deloitte Consulting in Jakarta, supporting authentication for 70M+ users across 10+ digital channels. Here I write about distributed systems, software engineering, and occasional essays on politics.",
+    "Software engineer at Deloitte Consulting in Jakarta. I build backend services and digital identity systems for large consumer apps, and use this space to write about software engineering, system design, and the occasional non-tech topic.",
   email: "naufalfarr@gmail.com",
   location: "Jakarta, Indonesia",
   avatar: "/images/profile.jpg",

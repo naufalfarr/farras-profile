@@ -32,33 +32,35 @@ const Page = () => {
     <div className="max-w-5xl mx-auto px-6 sm:px-8 py-12 sm:py-16 space-y-20">
       <section className="grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-12 items-start pb-14 border-b border-rule">
         <div className="md:col-span-8 min-w-0">
-          <h1 className="font-display text-4xl sm:text-5xl leading-[1.08] text-ink mb-4">
-            About Naufal Farras
+          <h1 className="font-display text-4xl sm:text-5xl leading-[1.08] text-ink mb-6">
+            About
           </h1>
 
-          <p className="text-lg font-medium text-signal mb-6 pl-3.5 border-l-2 border-signal">
-            Backend and Identity Engineer in Jakarta, Indonesia
-          </p>
+          {/* <p className="text-lg font-medium text-signal mb-6 pl-3.5 border-l-2 border-signal">
+            Software Engineer &amp; Identity Analyst in Jakarta, Indonesia
+          </p> */}
 
           <div className="space-y-4 text-base text-ink-2 leading-[1.7] max-w-[62ch]">
             <p>
-              I build backend systems and digital identity platforms at{" "}
+              Apa Kabar 👋 I&apos;m Naufal Farras Trikusuma, a software engineer at{" "}
               <strong className="text-ink font-semibold">Deloitte Consulting</strong>{" "}
-              in Jakarta. As a Cyber Digital Privacy and Trust Analyst, I work with Ping
-              Identity and Node.js microservices to run authentication and authorization
-              across 10+ digital channels serving more than 70M users.
+              in Jakarta. I mostly work on backend services and digital identity
+              systems behind large consumer apps, making sure login and access
+              stay reliable at scale.
             </p>
             <p>
-              Before Deloitte, I taught programming at Timedoor Academy, assisted
-              computer networking labs (OSPF, BGP, and Python socket protocols) at{" "}
+              Before Deloitte, I taught coding at Timedoor Academy, assisted
+              computer networking labs at{" "}
               <strong className="text-ink font-semibold">Universitas Brawijaya</strong>,
-              and interned on AWS cloud migrations at MAP Active. Alongside work, I am
-              pursuing a Master&apos;s degree in Information Technology at{" "}
+             had an  and internship in IT Infrastructure and Operations at MAP Active. Right now,
+              I&apos;m also taking an Master&apos;s in Information
+              Technology at{" "}
               <strong className="text-ink font-semibold">Universitas Indonesia</strong>.
             </p>
             <p>
-              I care about systems that stay predictable under load, keep security clear
-              rather than bolted on, and remain easy for the next engineer to operate.
+              I use this site to write down what I learn along the way, mostly
+              around backend engineering, software architecture, and working
+              with AI tools, plus the occasional essay outside tech.
             </p>
           </div>
         </div>
@@ -67,7 +69,7 @@ const Page = () => {
           <AboutPhotoCard
             name="Naufal Farras"
             location={profile.location}
-            role="Backend and Identity Engineer"
+            role="Software Engineer & Identity Analyst"
             src={profile.avatar}
           />
         </div>

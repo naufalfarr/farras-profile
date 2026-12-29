@@ -13,7 +13,7 @@ export const Providers = ({ children }: { children: React.ReactNode }) => {
   return (
     <NextThemeProvider
       attribute="class"
-      defaultTheme="light"
+      defaultTheme="system"
       enableSystem
       disableTransitionOnChange
     >

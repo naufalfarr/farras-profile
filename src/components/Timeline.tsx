@@ -10,23 +10,22 @@ export function Timeline({ items }: TimelineProps) {
       {items.map((item, index) => (
         <article
           key={`${item.company}-${index}`}
-          className="py-8 grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-8 items-start"
+          className="py-6 grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-8 items-baseline"
         >
-          <p className="md:col-span-3 text-sm text-muted-foreground num pt-1">
+          <p className="md:col-span-3 text-sm text-muted-foreground num">
             {item.startDate} to {item.endDate}
           </p>
 
           <div className="md:col-span-9 min-w-0">
-            <h3 className="font-display text-2xl text-ink">{item.company}</h3>
-            <p className="text-sm font-medium text-ink-2 mt-1 mb-4">
+            <h3 className="font-display text-xl sm:text-2xl text-ink">
+              {item.company}
+            </h3>
+            <p className="text-sm font-medium text-ink-2 mt-1">
               {item.role}
             </p>
-
-            <ul className="list-disc pl-5 space-y-1.5 text-[15px] text-ink-2 leading-[1.6]">
-              {item.details.map((detail, i) => (
-                <li key={i}>{detail}</li>
-              ))}
-            </ul>
+            <p className="text-[15px] text-ink-2 leading-[1.6] mt-2">
+              {item.summary}
+            </p>
           </div>
         </article>
       ))}

@@ -13,15 +13,15 @@ export function Hero() {
     <section className="bg-paper border-b border-rule">
       <div className="max-w-5xl mx-auto px-6 sm:px-8 pt-14 pb-12 sm:pt-20 sm:pb-16">
         <div className="max-w-3xl">
-          <h1 className="font-display text-5xl sm:text-6xl md:text-[4.25rem] leading-[1.06] tracking-[-0.02em] text-ink mb-4">
+          <h1 className="font-display text-5xl sm:text-6xl md:text-[4.25rem] leading-[1.06] tracking-[-0.02em] text-ink mb-5">
             {profile.name}
           </h1>
 
-          {profile.title && (
+          {/* {profile.title && (
             <p className="text-lg sm:text-xl font-medium text-signal mb-4 pl-3.5 border-l-2 border-signal">
               {profile.title} in Jakarta
             </p>
-          )}
+          )} */}
 
           <p className="text-base sm:text-[17px] text-ink-2 leading-[1.7] max-w-[60ch] mb-8">
             {profile.introduction}

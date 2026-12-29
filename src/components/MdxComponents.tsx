@@ -13,7 +13,7 @@ interface CalloutProps {
 export function Callout({ type = "note", title, children }: CalloutProps) {
   const toneClass =
     type === "warning"
-      ? "border-destructive/60 bg-paper-2"
+      ? "border-destructive/75 bg-paper-2"
       : type === "tip"
         ? "border-signal bg-paper-2"
         : "border-rule-2 bg-paper-2";

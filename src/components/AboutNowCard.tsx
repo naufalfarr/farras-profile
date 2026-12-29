@@ -6,9 +6,10 @@ export function AboutNowCard() {
       label: "Current role",
       text: (
         <>
-          Cyber Digital Privacy and Trust Analyst at{" "}
+          Software Engineer and Analyst at{" "}
           <strong className="text-ink font-semibold">Deloitte Consulting</strong>,
-          delivering CIAM services and identity APIs across 10+ channels.
+          building CIAM platforms, OAuth 2.0/OIDC, SSO, and
+          Node.js microservices.
         </>
       ),
     },
@@ -16,18 +17,19 @@ export function AboutNowCard() {
       label: "Graduate study",
       text: (
         <>
-          Master&apos;s candidate in Information Technology at{" "}
-          <strong className="text-ink font-semibold">Universitas Indonesia</strong>{" "}
-          (2026 to Present).
+          Pursuing Master of Information Technology at{" "}
+          <strong className="text-ink font-semibold">Universitas Indonesia</strong>{" "},
+          focusing on Enterprise Software Solutions and
+          IT Governance.
         </>
       ),
     },
     {
-      label: "Technical focus",
+      label: "Daily stack",
       text: (
         <>
-          Distributed systems reliability, high-concurrency event pipelines, and
-          authentication architecture.
+          Node.js, Java, Python, Ping Identity, AWS (SQS, S3,
+          ElastiCache), Kubernetes, Redis, Grafana.
         </>
       ),
     },
@@ -35,8 +37,8 @@ export function AboutNowCard() {
       label: "Writing",
       text: (
         <>
-          Publishing backend engineering notes, architecture breakdowns, and political
-          commentary on my{" "}
+          Working through backend architecture, identity management, software
+          engineering practices, and occasional essays outside tech on my{" "}
           <Link
             href="/blog"
             className="font-medium text-ink underline decoration-signal underline-offset-[0.2em] hover:decoration-2"

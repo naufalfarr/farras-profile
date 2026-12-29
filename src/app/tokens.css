@@ -51,6 +51,7 @@
   --color-paper: oklch(97.8% 0.009 85);
   --color-paper-2: oklch(94.6% 0.013 83);
   --color-paper-3: oklch(90.4% 0.016 81);
+  --color-code-bg: oklch(98.5% 0.005 85);
   --color-ink: oklch(18% 0.014 65);
   --color-ink-2: oklch(31% 0.015 65);
   --color-muted: oklch(47% 0.014 70);
@@ -102,20 +103,21 @@
 .dark {
   color-scheme: dark;
 
-  /* Elevated Editorial Dark Tokens: Warm Espresso Ink + Sage-Pine (OKLCH, WCAG AA parity) */
-  --color-paper: oklch(15.5% 0.011 75);
-  --color-paper-2: oklch(20% 0.013 75);
-  --color-paper-3: oklch(24.5% 0.014 75);
-  --color-ink: oklch(94% 0.009 85);
-  --color-ink-2: oklch(81.5% 0.011 82);
-  --color-muted: oklch(68.5% 0.013 78);
-  --color-rule: oklch(31% 0.013 75);
-  --color-rule-2: oklch(52% 0.014 75);
-  --color-accent: oklch(73% 0.115 162);
-  --color-accent-2: oklch(78% 0.11 162);
+  /* Elevated Editorial Dark Tokens: Warm Espresso Ink + Sage-Pine (OKLCH, WCAG AA/AAA parity) */
+  --color-paper: oklch(17% 0.011 75);
+  --color-paper-2: oklch(22.5% 0.013 75);
+  --color-paper-3: oklch(27% 0.014 75);
+  --color-code-bg: var(--color-paper-2);
+  --color-ink: oklch(94.5% 0.009 85);
+  --color-ink-2: oklch(85% 0.01 82);
+  --color-muted: oklch(71% 0.012 78);
+  --color-rule: oklch(35% 0.013 75);
+  --color-rule-2: oklch(56% 0.014 75);
+  --color-accent: oklch(74% 0.115 162);
+  --color-accent-2: oklch(79% 0.11 162);
   --color-accent-ink: oklch(15% 0.014 162);
-  --color-focus: oklch(75% 0.12 162);
-  --color-guide: oklch(73% 0.115 162 / 0.45);
-  --color-error: oklch(70% 0.165 25);
-  --color-success: oklch(73% 0.115 162);
+  --color-focus: oklch(76% 0.12 162);
+  --color-guide: oklch(74% 0.115 162 / 0.45);
+  --color-error: oklch(71% 0.165 25);
+  --color-success: oklch(74% 0.115 162);
 }

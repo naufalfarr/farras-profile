@@ -32,7 +32,7 @@ export const BlogPostPreview: FunctionComponent<{
         </Heading>
 
         {post.description && (
-          <p className="text-[15px] sm:text-base text-muted-foreground leading-[1.6] line-clamp-2 mb-4">
+          <p className="text-[15px] sm:text-base text-ink-2 leading-[1.6] line-clamp-2 mb-4">
             {post.description}
           </p>
         )}

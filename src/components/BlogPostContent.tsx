@@ -14,7 +14,7 @@ import { createJavaScriptRegexEngine } from "shiki/engine/javascript";
 
 const prettyCodeOptions: PrettyCodeOptions = {
   theme: {
-    light: "github-light",
+    light: "github-light-high-contrast",
     dark: "github-dark-default",
   },
   keepBackground: false,
