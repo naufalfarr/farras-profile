@@ -36,22 +36,38 @@ const fontMono = IBM_Plex_Mono({
   variable: "--font-plex-mono",
 });
 
+const defaultOgImage = signOgImageUrl({
+  title: config.blog.fullName,
+});
+
 export const metadata: Metadata = {
   metadataBase: new URL(config.baseUrl),
   title: {
-    absolute: config.blog.metadata.title.absolute,
     default: config.blog.metadata.title.default,
     template: config.blog.metadata.title.template,
   },
   description: config.blog.metadata.description,
+  authors: [{ name: config.blog.fullName, url: config.baseUrl }],
+  creator: config.blog.fullName,
+  alternates: {
+    canonical: "/",
+    types: {
+      "application/rss+xml": "/rss",
+    },
+  },
   openGraph: {
+    type: "website",
+    url: "/",
+    siteName: config.blog.fullName,
     title: config.blog.metadata.title.default,
     description: config.blog.metadata.description,
-    images: [
-      signOgImageUrl({
-        title: config.blog.name,
-      }),
-    ],
+    images: [defaultOgImage],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: config.blog.metadata.title.default,
+    description: config.blog.metadata.description,
+    images: [defaultOgImage],
   },
 };
 

@@ -12,8 +12,12 @@ export async function generateMetadata() {
     title: "Writing",
     description:
         "Thoughts and notes on software engineering, cyber security, AI tools, and whatever else is on my mind.",
+    alternates: {
+      canonical: "/blog",
+    },
     openGraph: {
       title: "Writing | Naufal Farras Trikusuma",
+      url: "/blog",
       description:
         "Thoughts and notes on software engineering, cyber security, AI tools, and whatever else is on my mind.",
       images: [

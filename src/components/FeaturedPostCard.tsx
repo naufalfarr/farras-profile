@@ -27,7 +27,7 @@ export const FeaturedPostCard: FunctionComponent<{
 
       <div className="md:col-span-7 flex flex-col justify-between">
         <div>
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-muted-foreground num mb-2">
+          <div className="flex flex-wrap items-center gap-x-3 sm:gap-x-4 gap-y-1 text-xs sm:text-sm text-muted-foreground num mb-2">
             <time dateTime={new Date(publishDate).toISOString()}>
               {formatDate(publishDate, "MMM d, yyyy")}
             </time>

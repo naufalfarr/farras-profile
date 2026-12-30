@@ -5,6 +5,7 @@ const nextConfig = {
     "/blog/**/*": ["./src/content/posts/**/*"],
     "/tag/**/*": ["./src/content/posts/**/*"],
     "/rss": ["./src/content/posts/**/*"],
+    "/sitemap.xml": ["./src/content/posts/**/*"],
   },
   images: {
     formats: ["image/avif", "image/webp"],

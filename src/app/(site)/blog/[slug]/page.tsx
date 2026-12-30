@@ -10,6 +10,7 @@ import {
 } from "@/lib/posts";
 import { notFound } from "next/navigation";
 import type { BlogPosting, WithContext } from "schema-dts";
+import urlJoin from "url-join";
 
 export async function generateStaticParams() {
   const slugs = await getAllPublishedSlugs();
@@ -79,13 +80,15 @@ const Page = async (props: { params: Promise<Params> }) => {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
     headline: title,
-    image: image ? image : undefined,
+    image: image ? urlJoin(config.baseUrl, image) : undefined,
     datePublished: publishedAt,
     dateModified: updatedAt,
     author: {
       "@type": "Person",
-      name: author.name ?? undefined,
-      image: author.image ?? undefined,
+      name: config.blog.fullName,
+      alternateName: author.name ?? undefined,
+      url: config.baseUrl,
+      image: author.image ? urlJoin(config.baseUrl, author.image) : undefined,
     },
   };
 

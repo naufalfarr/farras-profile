@@ -1,14 +1,81 @@
 import { Hero } from "@/components/Hero";
 import { FeaturedPostCard } from "@/components/FeaturedPostCard";
 import { BlogPostsPreview } from "@/components/BlogPostPreview";
+import { config } from "@/config";
+import { profile } from "@/data/profile";
 import { getPublishedPosts } from "@/lib/posts";
 import Link from "next/link";
+import type { Graph } from "schema-dts";
+import urlJoin from "url-join";
 
 const Page = async () => {
   const { posts } = await getPublishedPosts({ limit: 6 });
 
+  const sameAs = profile.socialLinks
+    .map((s) => s.href)
+    .filter((href) => href.startsWith("http"));
+
+  const jsonLd: Graph = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Person",
+        "@id": `${config.baseUrl}/#person`,
+        name: config.blog.fullName,
+        alternateName: [profile.name, "naufalfarr"],
+        url: config.baseUrl,
+        image: profile.avatar
+          ? urlJoin(config.baseUrl, profile.avatar)
+          : undefined,
+        jobTitle: "Software Engineer & Technology Analyst",
+        knowsAbout: [
+          "CIAM",
+          "Deloitte",
+          "Backend Engineering",
+          "Software Engineering",
+          "MTI",
+          "Digital Identity",
+          "Technology Analyst",
+          "Tech",
+          "UI"
+        ],
+        worksFor: {
+          "@type": "Organization",
+          name: "Deloitte Consulting",
+        },
+        alumniOf: [
+          {
+            "@type": "CollegeOrUniversity",
+            name: "Universitas Indonesia",
+          },
+          {
+            "@type": "CollegeOrUniversity",
+            name: "Universitas Brawijaya",
+          },
+        ],
+        sameAs,
+      },
+      {
+        "@type": "WebSite",
+        "@id": `${config.baseUrl}/#website`,
+        url: config.baseUrl,
+        name: config.blog.fullName,
+        alternateName: profile.name,
+        description: config.blog.metadata.description,
+        keywords: "CIAM, Deloitte, Backend, Software, MTI, Engineer, Analyst, Tech",
+        publisher: {
+          "@id": `${config.baseUrl}/#person`,
+        },
+      },
+    ],
+  };
+
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       <Hero />
 
       <section id="writing" className="py-14 sm:py-20">

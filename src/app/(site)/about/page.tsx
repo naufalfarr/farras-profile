@@ -11,11 +11,15 @@ export async function generateMetadata() {
   return {
     title: "About",
     description:
-      "Backend and Identity Engineer working on digital identity, cloud infrastructure, and distributed systems in Jakarta.",
+      "About Naufal Farras Trikusuma (Naufal Farras), a software engineer at Deloitte Consulting in Jakarta working on backend services and digital identity systems.",
+    alternates: {
+      canonical: "/about",
+    },
     openGraph: {
       title: "About | Naufal Farras Trikusuma",
+      url: "/about",
       description:
-        "Backend and Identity Engineer working on digital identity, cloud infrastructure, and distributed systems in Jakarta.",
+        "About Naufal Farras Trikusuma (Naufal Farras), a software engineer at Deloitte Consulting in Jakarta working on backend services and digital identity systems.",
       images: [
         signOgImageUrl({
           title: "Naufal Farras Trikusuma",
