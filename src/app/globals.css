@@ -334,7 +334,7 @@
 }
 
 @media (min-width: 768px) {
-  .editorial-prose .blog-content .mdx-figure,
+  .editorial-prose .blog-content .mdx-figure:not(.mdx-figure--compact),
   .editorial-prose .blog-content .mdx-image-wrap,
   .editorial-prose .blog-content .mdx-image-trigger {
     width: min(860px, calc(100vw - 3.5rem));
@@ -350,7 +350,7 @@
 }
 
 @media (min-width: 1100px) {
-  .editorial-prose .blog-content .mdx-figure,
+  .editorial-prose .blog-content .mdx-figure:not(.mdx-figure--compact),
   .editorial-prose .blog-content .mdx-image-wrap,
   .editorial-prose .blog-content .mdx-image-trigger {
     width: min(960px, calc(100vw - 5rem));
@@ -363,6 +363,15 @@
     width: 100%;
     margin-left: 0;
   }
+}
+
+.editorial-prose .blog-content .mdx-figure--compact {
+  max-width: 480px;
+  margin-inline: auto;
+}
+
+.editorial-prose .blog-content .mdx-figure--compact .mdx-image-img {
+  max-height: 360px;
 }
 
 dialog.mdx-lightbox {

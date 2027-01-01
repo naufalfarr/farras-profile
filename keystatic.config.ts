@@ -136,6 +136,14 @@ export default config({
                   description:
                     "Optional credit or caption below the image. Supports Markdown links like Photo by [Name](https://...) on [Unsplash](https://unsplash.com).",
                 }),
+                size: fields.select({
+                  label: "Width",
+                  options: [
+                    { label: "Default (wide)", value: "default" },
+                    { label: "Compact (within prose)", value: "compact" },
+                  ],
+                  defaultValue: "default",
+                }),
               },
             }),
           },

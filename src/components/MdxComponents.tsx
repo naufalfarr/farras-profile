@@ -61,6 +61,7 @@ interface FigureProps {
   src: string;
   alt?: string;
   caption?: string;
+  size?: "default" | "compact";
   zoomable?: boolean;
   children?: ReactNode;
 }
@@ -69,6 +70,7 @@ export function Figure({
   src,
   alt = "",
   caption,
+  size = "default",
   zoomable = true,
   children,
 }: FigureProps) {
@@ -81,7 +83,11 @@ export function Figure({
     : alt;
 
   return (
-    <figure className="mdx-figure">
+    <figure
+      className={
+        size === "compact" ? "mdx-figure mdx-figure--compact" : "mdx-figure"
+      }
+    >
       {zoomable ? (
         <ZoomableImage
           src={src}
